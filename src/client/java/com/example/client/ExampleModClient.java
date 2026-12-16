@@ -2,7 +2,7 @@ package com.example.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 public class ExampleModClient implements ClientModInitializer {
     // Renkler 0xAARRGGBB: AA saydamlık, sonra kırmızı-yeşil-mavi
@@ -13,18 +13,18 @@ public class ExampleModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HudRenderCallback.EVENT.register((ctx, tickCounter) -> {
-            MinecraftClient mc = MinecraftClient.getInstance();
-            if (mc.player == null || mc.options.hudHidden) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.options.hideGui) return;
 
-            int x = ctx.getScaledWindowWidth() / 2 - 91;
-            int y = ctx.getScaledWindowHeight() - 22;
+            int x = ctx.guiWidth() / 2 - 91;
+            int y = ctx.guiHeight() - 22;
 
             ctx.fill(x, y, x + 182, y + 22, ARKA);
 
-            int s = mc.player.getInventory().selectedSlot;
+            int s = mc.player.getInventory().selected;
             int sx = x - 1 + s * 20;
             ctx.fill(sx, y - 1, sx + 24, y + 23, PARLAMA);
-            ctx.drawBorder(sx, y - 1, 24, 24, CERCEVE);
+            ctx.renderOutline(sx, y - 1, 24, 24, CERCEVE);
         });
     }
 }
